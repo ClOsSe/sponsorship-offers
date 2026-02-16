@@ -26,12 +26,11 @@ export const useAgentsStore = defineStore("agents", {
     reorder(fromIndex: number, toIndex: number) {
       if (fromIndex === toIndex) return;
 
-      const list = [...this.agents];
-      const moved = list[fromIndex];
-      if (!moved) return;
+      const list:any = [...this.agents];
 
-      list.splice(fromIndex, 1);
-      list.splice(toIndex, 0, moved);
+      const temp = list[fromIndex];
+      list[fromIndex] = list[toIndex];
+      list[toIndex] = temp;
 
       this.agents = list;
     }
